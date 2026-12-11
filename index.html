@@ -115,6 +115,29 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 #startBtn{display:none}
 #startBtn.ready{display:inline-block;animation:fadeIn .8s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.ev{margin:22px auto 0;width:100%;max-width:330px;border:1px solid rgba(240,207,149,.45);border-radius:14px;background:rgba(10,10,12,.55);padding:16px 16px 14px;text-align:left;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ev{text-align:center}
+.ev .prod{display:flex;flex-direction:column;align-items:center;margin:4px 0 2px}
+.ev .gimg{display:block;width:150px;aspect-ratio:431/522;border-radius:12px;background:#fff url(img/gift.jpg) center/contain no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ev .gname{margin-top:12px;font-family:'Gowun Batang',serif;font-size:16px;color:#efe8dc;letter-spacing:.02em}
+.ev .gsub{margin-top:2px;font-size:12px;color:#bdb5a8}
+.ev .line{width:28px;height:1px;background:rgba(240,207,149,.5);margin:14px auto 0}
+.ev ul{text-align:center}
+.ev ul li{display:block!important}
+.ev ul b{margin-right:8px}
+.ev .tag{display:inline-block;font-size:11px;letter-spacing:.2em;color:#0c0c0f;background:var(--accent);padding:3px 8px;border-radius:99px;margin-bottom:10px}
+
+
+
+
+#final .evtx{margin:12px 0 0;font-family:"Gowun Dodum",sans-serif;font-size:13px;line-height:1.7;color:#efe8dc;word-break:keep-all}
+#final .evnote{margin:8px 0 0;line-height:1.5;font-family:"Gowun Dodum",sans-serif;font-size:11.5px;color:#9c958a}
+.ev ul{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.85;color:#d8d0c3}
+.ev ul li{display:grid;grid-template-columns:40px 1fr;word-break:keep-all}
+.ev ul b{color:var(--accent);font-weight:400}
+.ev .go2{display:block;width:100%;margin-top:12px;padding:10px 0;border-radius:99px;background:var(--accent);color:#141414;font-size:14px;text-align:center}
+#evChip{position:absolute;bottom:58px;left:0;right:0;text-align:center;font-family:'Gowun Batang',serif;font-size:12.5px;color:rgba(232,220,200,.62);letter-spacing:.04em;text-shadow:0 1px 6px #000}
 #title .foot{position:absolute;bottom:26px;left:0;right:0;font-size:12px;color:#aaa}
 #ending{background:#08080a;cursor:pointer;overflow:hidden}
 #ending::before{content:'';position:absolute;inset:0;background:url(img/entry_night.jpg) 50% center/cover;opacity:0}
@@ -130,7 +153,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 #endLines div.on{opacity:1}
 #endLines .sfx{color:var(--dim);font-size:14px;letter-spacing:.15em}
 #ending .tap{position:absolute!important;bottom:26px;left:0;right:0;font-size:12px;color:#777}
-#final{background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),url(img/door.jpg) center/cover}
+#final{overflow:auto;justify-content:flex-start;padding-top:56px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),url(img/door.jpg) center/cover}
 #final h2{font-family:'Gowun Batang',serif;font-size:27px;margin:0 0 18px}
 #final p{font-family:'Gowun Batang',serif;color:#d8d0c3;line-height:1.95;font-size:15px;margin:0 0 30px}
 #final .note{font-size:12px;color:var(--dim);margin-top:26px;line-height:1.7}
@@ -166,11 +189,12 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   </div></div>
 
   <section id="title" class="full on">
-    <div class="date">12 · 17</div>
+        <div class="date">12 · 17</div>
     <h1>의정부,<br>2층 끝 집</h1>
     <div class="sub">붓다 섯다 · 12월 17일</div>
     <div id="load"><span id="loadTxt">불러오는 중… 0%</span><div class="bar"><i id="loadBar"></i></div></div>
     <button class="btn" id="startBtn">들어가 보기</button>
+    <div id="evChip">끝까지 둘러보면, 작은 선물이 있어요.</div>
     <div class="foot">망통</div>
   </section>
 
@@ -188,6 +212,19 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
       <button class="sub2" id="openAlbum">찾은 물건 모아 보기</button>
       <button class="sub2" id="openCard">다녀온 인증 카드 만들기</button>
     </div>
+    <div class="ev" id="evBox">
+      <span class="tag">EVENT</span>
+      <div class="prod"><i class="gimg"></i>
+        <div class="gname">조말론런던</div><div class="gsub">실버 버치 앤 라벤더 코롱 30ml</div></div>
+      <div class="line"></div>
+      <p class="evtx">인증 카드 공유 이벤트 참여 시,<br>추첨을 통해 한 분께 선물을 드립니다.</p>
+      <ul>
+        <li><b>참여</b><span>인증 카드와 해시태그 <span style="color:#fff">#붓섯_12월17일</span> X에 공유</span></li>
+        <li><b>기간</b><span>2026. 12. 17 - 2026. 12. 19 23:59</span></li>
+      </ul>
+      <p class="evnote">비공개 계정은 추첨에서 제외됩니다.</p>
+      <button class="go2" id="evGo">인증 카드 X에 공유하기</button>
+    </div>
     <button class="again" id="again">처음부터 다시 둘러보기</button>
   </section>
 
@@ -199,7 +236,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     <div class="head"><b>다녀온 인증 카드</b><button id="cardClose">닫기</button></div>
     <div id="cardBody">
       <img id="cardImg" alt="다녀온 인증 카드">
-      <p>이미지를 꾹 눌러 저장하세요.</p>
+      <button class="btn" id="shareX" style="margin-top:16px">X로 공유하기</button>
+      <p>공유 창에서 X를 고르면 이 카드가 첨부돼요.<br>이미지를 꾹 눌러 저장할 수도 있어요.</p>
       <a id="cardDl" download="2층끝집.png" href="#">PC에서 저장하기</a>
     </div>
   </section>
@@ -577,7 +615,7 @@ async function makeCard(){
   x.fillStyle='#6f6a62'; x.font='400 24px "Gowun Dodum", sans-serif'; x.fillText('망통', W/2, H-66);
   return c.toDataURL('image/png');
 }
-$('#openCard').onclick=async()=>{ $('#cardOv').classList.add('on'); $('#cardImg').removeAttribute('src'); const u=await makeCard(); $('#cardImg').src=u; $('#cardDl').href=u; };
+
 $('#cardClose').onclick=()=>$('#cardOv').classList.remove('on');
 
 
@@ -585,7 +623,7 @@ $('#cardClose').onclick=()=>$('#cardOv').classList.remove('on');
 (function preload(){
   const files=[
     ['img/corridor.jpg',190],['img/door.jpg',125],['img/entry.jpg',115],['img/living.jpg',170],['img/kitchen.jpg',117],
-    ['img/bedroom.jpg',98],['img/storage.jpg',134],['img/bath.jpg',88],['img/balcony.jpg',187],['img/memo.jpg',53],
+    ['img/bedroom.jpg',98],['img/storage.jpg',134],['img/bath.jpg',88],['img/balcony.jpg',187],['img/memo.jpg',53],['img/gift.jpg',40],
     ['audio/ambience.mp3',1876],['audio/laptop.mp3',1790],['audio/door_open.mp3',55],['audio/door_close.mp3',25],
     ['audio/end_unlock.mp3',44],['audio/end_clunk.mp3',18],['audio/end_lock.mp3',24],['img/entry_night.jpg',150],['audio/voice_geonho.mp3',10]];
   const total=files.reduce((a,f)=>a+f[1],0); const got=files.map(()=>0); let finished=false;
@@ -602,6 +640,30 @@ $('#cardClose').onclick=()=>$('#cardOv').classList.remove('on');
   })).then(()=>setTimeout(done,300));
 })();
 
+
+/* ================= X 공유 ================= */
+const SHARE_URL='https://linglingbeel-dev.github.io/bdsd-home/';
+const SHARE_TEXT='#붓섯_12월17일 #붓다섯다';
+function shareXIntent(){ const u='https://x.com/intent/post?text='+encodeURIComponent(SHARE_TEXT)+'&url='+encodeURIComponent(SHARE_URL); const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+/* 인증 카드를 미리 만들어 두면, 버튼을 누르는 즉시 공유 창을 열 수 있어요 (아이폰은 누른 직후에만 공유 창을 허용) */
+let cardURL=null, cardFile=null, cardBusy=null;
+function dataURLtoFile(u,name){ const [h,d]=u.split(','); const bin=atob(d); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new File([arr],name,{type:'image/png'}); }
+function prepareCard(){ if(cardBusy) return cardBusy;
+  cardBusy=makeCard().then(u=>{ cardURL=u; try{ cardFile=dataURLtoFile(u,'2층끝집.png'); }catch(e){ cardFile=null; } return u; });
+  return cardBusy; }
+function canShareFile(){ try{ return !!(cardFile && navigator.share && navigator.canShare && navigator.canShare({files:[cardFile]})); }catch(e){ return false; } }
+function shareNow(){
+  if(canShareFile()){
+    navigator.share({files:[cardFile], text:SHARE_TEXT+'\n'+SHARE_URL}).catch(e=>{ if(!(e&&e.name==='AbortError')) shareXIntent(); });
+    return true; }
+  return false;
+}
+$('#shareX').onclick=()=>{ if(!shareNow()) shareXIntent(); };
+$('#openCard').onclick=async()=>{ $('#cardOv').classList.add('on'); if(!cardURL){ $('#cardImg').removeAttribute('src'); await prepareCard(); } $('#cardImg').src=cardURL; $('#cardDl').href=cardURL; };
+$('#evGo').onclick=()=>{
+  if(shareNow()) return;                 // 폰: 카드 이미지가 붙은 공유 창이 바로 열림 → X 선택
+  $('#openCard').click();               // 그 밖: 카드 화면을 열어 저장하거나 X 글쓰기로
+};
 /* ================= 타이틀·엔딩 ================= */
 $('#startBtn').onclick=async()=>{ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} audioCtx(); beep(1,.001,0,.0001); Object.values(SFX).forEach(a=>{a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;}).catch(()=>{a.muted=false;});}); loadSfx(); ambInit(); $('#title').classList.remove('on'); await show('corridor'); $('#hint').style.opacity=1; };
 const END=[
@@ -653,7 +715,7 @@ function endNext(){
     d.classList.add('on'); pi++; return; }
   if(ei<END.length){ fading=true; [...$('#endLines').children].forEach(x=>x.classList.remove('on'));
     setTimeout(()=>{ buildPage(); pi=0; fading=false; endNext(); },1000); return; }
-  ambSet(.3,1200,2.5); $('#ending').classList.remove('on'); $('#final').classList.add('on');
+  ambSet(.3,1200,2.5); $('#ending').classList.remove('on'); $('#final').classList.add('on'); cardURL=null; cardFile=null; cardBusy=null; prepareCard();
 }
 $('#ending').onclick=()=>{ audioCtx(); endNext(); };
 document.addEventListener('pointerdown',()=>{ if(ac&&ac.state!=='running') ac.resume(); },true);
