@@ -237,7 +237,9 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     <div id="cardBody">
       <img id="cardImg" alt="다녀온 인증 카드">
       <button class="btn" id="shareX" style="margin-top:16px">X로 공유하기</button>
-      <p>공유 창에서 X를 고르면 이 카드가 첨부돼요.<br>이미지를 꾹 눌러 저장할 수도 있어요.</p>
+      <p id="shareMsg">공유 창에서 X를 고르면 이 카드가 첨부돼요.</p>
+      <a id="xLink" class="btn" target="_blank" rel="noopener" style="margin-top:4px;font-size:13px;padding:9px 20px">X 글쓰기 창 열기 (태그·주소 자동 입력)</a>
+      <p style="margin-top:12px">이미지를 꾹 눌러 저장한 뒤 직접 첨부해도 돼요.</p>
       <a id="cardDl" download="2층끝집.png" href="#">PC에서 저장하기</a>
     </div>
   </section>
@@ -644,26 +646,36 @@ $('#cardClose').onclick=()=>$('#cardOv').classList.remove('on');
 /* ================= X 공유 ================= */
 const SHARE_URL='https://linglingbeel-dev.github.io/bdsd-home/';
 const SHARE_TEXT='#붓섯_12월17일 #붓다섯다';
-function shareXIntent(){ const u='https://x.com/intent/post?text='+encodeURIComponent(SHARE_TEXT)+'&url='+encodeURIComponent(SHARE_URL); const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+const X_INTENT='https://x.com/intent/post?text='+encodeURIComponent(SHARE_TEXT)+'&url='+encodeURIComponent(SHARE_URL);
 /* 인증 카드를 미리 만들어 두면, 버튼을 누르는 즉시 공유 창을 열 수 있어요 (아이폰은 누른 직후에만 공유 창을 허용) */
 let cardURL=null, cardFile=null, cardBusy=null;
-function dataURLtoFile(u,name){ const [h,d]=u.split(','); const bin=atob(d); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new File([arr],name,{type:'image/png'}); }
+function dataURLtoFile(u,name,type){ const d=u.split(',')[1]; const bin=atob(d); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new File([arr],name,{type}); }
 function prepareCard(){ if(cardBusy) return cardBusy;
-  cardBusy=makeCard().then(u=>{ cardURL=u; try{ cardFile=dataURLtoFile(u,'2층끝집.png'); }catch(e){ cardFile=null; } return u; });
+  cardBusy=makeCard().then(u=>{ cardURL=u;
+    try{ const c=document.createElement('canvas'); const im=new Image(); im.src=u; }catch(e){}
+    try{ cardFile=dataURLtoFile(u,'2층끝집.png','image/png'); }catch(e){ cardFile=null; } return u; });
   return cardBusy; }
-function canShareFile(){ try{ return !!(cardFile && navigator.share && navigator.canShare && navigator.canShare({files:[cardFile]})); }catch(e){ return false; } }
-function shareNow(){
-  if(canShareFile()){
-    navigator.share({files:[cardFile], text:SHARE_TEXT+'\n'+SHARE_URL}).catch(e=>{ if(!(e&&e.name==='AbortError')) shareXIntent(); });
-    return true; }
-  return false;
+const IS_MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent));
+function canShareFile(){ try{ return !!(IS_MOBILE && cardFile && navigator.share && navigator.canShare && navigator.canShare({files:[cardFile]})); }catch(e){ return false; } }
+async function showCard(msg){
+  $('#cardOv').classList.add('on'); $('#xLink').href=X_INTENT;
+  if(msg) $('#shareMsg').textContent=msg;
+  if(!cardURL){ $('#cardImg').removeAttribute('src'); await prepareCard(); }
+  $('#cardImg').src=cardURL; $('#cardDl').href=cardURL;
 }
-$('#shareX').onclick=()=>{ if(!shareNow()) shareXIntent(); };
-$('#openCard').onclick=async()=>{ $('#cardOv').classList.add('on'); if(!cardURL){ $('#cardImg').removeAttribute('src'); await prepareCard(); } $('#cardImg').src=cardURL; $('#cardDl').href=cardURL; };
-$('#evGo').onclick=()=>{
-  if(shareNow()) return;                 // 폰: 카드 이미지가 붙은 공유 창이 바로 열림 → X 선택
-  $('#openCard').click();               // 그 밖: 카드 화면을 열어 저장하거나 X 글쓰기로
-};
+function shareNow(){
+  if(!canShareFile()) return false;
+  try{
+    navigator.share({files:[cardFile], text:SHARE_TEXT+'\n'+SHARE_URL}).catch(e=>{
+      if(e && e.name==='AbortError') return;          // 사용자가 공유 창을 닫음
+      showCard('공유 창을 열지 못했어요. 아래 버튼으로 X 글쓰기 창을 열어 주세요.');
+    });
+    return true;
+  }catch(e){ return false; }
+}
+$('#shareX').onclick=()=>{ if(!shareNow()) showCard('이 브라우저에서는 공유 창을 쓸 수 없어요. 아래 버튼으로 X 글쓰기 창을 열어 주세요.'); };
+$('#openCard').onclick=()=>showCard();
+$('#evGo').onclick=()=>{ if(!shareNow()) showCard(); };
 /* ================= 타이틀·엔딩 ================= */
 $('#startBtn').onclick=async()=>{ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} audioCtx(); beep(1,.001,0,.0001); Object.values(SFX).forEach(a=>{a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;}).catch(()=>{a.muted=false;});}); loadSfx(); ambInit(); $('#title').classList.remove('on'); await show('corridor'); $('#hint').style.opacity=1; };
 const END=[
