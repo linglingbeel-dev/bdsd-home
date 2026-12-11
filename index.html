@@ -126,6 +126,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .ev ul{text-align:center}
 .ev ul li{display:block!important}
 .ev ul b{margin-right:8px}
+.ev .evx{display:block;margin-top:10px;font-size:12px;color:#bdb5a8;text-decoration:underline;text-underline-offset:3px}
 .ev .tag{display:inline-block;font-size:11px;letter-spacing:.2em;color:#0c0c0f;background:var(--accent);padding:3px 8px;border-radius:99px;margin-bottom:10px}
 
 
@@ -136,7 +137,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .ev ul{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.85;color:#d8d0c3}
 .ev ul li{display:grid;grid-template-columns:40px 1fr;word-break:keep-all}
 .ev ul b{color:var(--accent);font-weight:400}
-.ev .go2{display:block;width:100%;margin-top:12px;padding:10px 0;border-radius:99px;background:var(--accent);color:#141414;font-size:14px;text-align:center}
+.ev .go2{display:block;text-decoration:none;box-sizing:border-box;width:100%;margin-top:12px;padding:10px 0;border-radius:99px;background:var(--accent);color:#141414;font-size:14px;text-align:center}
 #evChip{position:absolute;bottom:58px;left:0;right:0;text-align:center;font-family:'Gowun Batang',serif;font-size:12.5px;color:rgba(232,220,200,.62);letter-spacing:.04em;text-shadow:0 1px 6px #000}
 #title .foot{position:absolute;bottom:26px;left:0;right:0;font-size:12px;color:#aaa}
 #ending{background:#08080a;cursor:pointer;overflow:hidden}
@@ -210,20 +211,19 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     <a class="btn" id="readLink" href="https://posty.pe/pehre1zc" target="_blank" rel="noopener">포스타입에서 읽기</a>
     <div class="btns">
       <button class="sub2" id="openAlbum">찾은 물건 모아 보기</button>
-      <button class="sub2" id="openCard">다녀온 인증 카드 만들기</button>
     </div>
     <div class="ev" id="evBox">
       <span class="tag">EVENT</span>
       <div class="prod"><i class="gimg"></i>
         <div class="gname">조말론런던</div><div class="gsub">실버 버치 앤 라벤더 코롱 30ml</div></div>
       <div class="line"></div>
-      <p class="evtx">인증 카드 공유 이벤트 참여 시,<br>추첨을 통해 한 분께 선물을 드립니다.</p>
+      <p class="evtx">X 공유 이벤트 참여 시,<br>추첨을 통해 한 분께 선물을 드립니다.</p>
       <ul>
-        <li><b>참여</b><span>인증 카드와 해시태그 <span style="color:#fff">#붓섯_12월17일</span> X에 공유</span></li>
+        <li><b>참여</b><span>해시태그 <span style="color:#fff">#붓섯_12월17일</span>과 함께 X에 공유</span></li>
         <li><b>기간</b><span>2026. 12. 17 - 2026. 12. 19 23:59</span></li>
       </ul>
       <p class="evnote">비공개 계정은 추첨에서 제외됩니다.</p>
-      <button class="go2" id="evGo">인증 카드 X에 공유하기</button>
+      <a class="go2" id="evGo" target="_blank" rel="noopener" href="https://x.com/intent/post?text=%23%EB%B6%93%EC%84%AF_12%EC%9B%9417%EC%9D%BC%20%23%EB%B6%93%EB%8B%A4%EC%84%AF%EB%8B%A4&url=https%3A%2F%2Flinglingbeel-dev.github.io%2Fbdsd-home%2F">X에 공유하기</a>
     </div>
     <button class="again" id="again">처음부터 다시 둘러보기</button>
   </section>
@@ -674,8 +674,8 @@ function shareNow(){
   }catch(e){ return false; }
 }
 $('#shareX').onclick=()=>{ if(!shareNow()) showCard('이 브라우저에서는 공유 창을 쓸 수 없어요. 아래 버튼으로 X 글쓰기 창을 열어 주세요.'); };
-$('#openCard').onclick=()=>showCard();
-$('#evGo').onclick=()=>{ if(!shareNow()) showCard(); };
+
+$('#evGo').href=X_INTENT;
 /* ================= 타이틀·엔딩 ================= */
 $('#startBtn').onclick=async()=>{ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} audioCtx(); beep(1,.001,0,.0001); Object.values(SFX).forEach(a=>{a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;}).catch(()=>{a.muted=false;});}); loadSfx(); ambInit(); $('#title').classList.remove('on'); await show('corridor'); $('#hint').style.opacity=1; };
 const END=[
@@ -727,7 +727,7 @@ function endNext(){
     d.classList.add('on'); pi++; return; }
   if(ei<END.length){ fading=true; [...$('#endLines').children].forEach(x=>x.classList.remove('on'));
     setTimeout(()=>{ buildPage(); pi=0; fading=false; endNext(); },1000); return; }
-  ambSet(.3,1200,2.5); $('#ending').classList.remove('on'); $('#final').classList.add('on'); cardURL=null; cardFile=null; cardBusy=null; prepareCard();
+  ambSet(.3,1200,2.5); $('#ending').classList.remove('on'); $('#final').classList.add('on');
 }
 $('#ending').onclick=()=>{ audioCtx(); endNext(); };
 document.addEventListener('pointerdown',()=>{ if(ac&&ac.state!=='running') ac.resume(); },true);
